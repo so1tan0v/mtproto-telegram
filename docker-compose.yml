@@ -1,0 +1,14 @@
+services:
+  mtproto:
+    image: telegrammessenger/proxy:latest
+    container_name: mtproto-proxy
+    restart: unless-stopped
+    ports:
+      - "${MTPROTO_PORT:-443}:443"
+    environment:
+      SECRET: "${MTPROTO_SECRET}"
+    volumes:
+      - mtproto-data:/data
+
+volumes:
+  mtproto-data:
