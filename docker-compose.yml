@@ -3,8 +3,9 @@ services:
     image: telegrammessenger/proxy:latest
     container_name: mtproto-proxy
     restart: unless-stopped
-    ports:
-      - "${MTPROTO_PORT:-443}:443"
+    network_mode: host
+    command: >
+      sh -c "sed -i 's/443/${MTPROTO_PORT}/g' /run.sh && exec /run.sh"
     environment:
       SECRET: "${MTPROTO_SECRET}"
     volumes:
